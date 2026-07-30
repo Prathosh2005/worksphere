@@ -1,5 +1,6 @@
 # WorkSphere
 
+<<<<<<< HEAD
 WorkSphere is a Multi-Tenant Smart Workplace Issue & Operations Management Platform.
 
 ## Architecture & Tech Stack
@@ -26,3 +27,16 @@ From the `backend` directory, run:
 ```bash
 ./mvnw spring-boot:run
 ```
+=======
+A Multi-Tenant Smart Workplace Issue & Operations Management Platform built using Java Spring Boot, React, and PostgreSQL.
+
+## Tech Stack
+
+- Java 21
+- Spring Boot
+- Spring Security
+- PostgreSQL
+- React
+- JWT Authentication
+- Docker
+>>>>>>> 5b99ac3ce313acd9df06c86b0a37e1ec2e3e2253
