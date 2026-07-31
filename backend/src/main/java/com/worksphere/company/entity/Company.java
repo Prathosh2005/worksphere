@@ -15,17 +15,18 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+import com.worksphere.common.entity.BaseEntity;
+
+import lombok.EqualsAndHashCode;
+
 @Entity
 @Table(name = "companies")
 @Data
+@EqualsAndHashCode(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class Company {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Company extends BaseEntity {
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -36,20 +37,8 @@ public class Company {
     @Column(nullable = false)
     private boolean active;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @Column(name = "updated_at")
-    private LocalDateTime updatedAt;
-
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
         this.active = true;
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updatedAt = LocalDateTime.now();
     }
 }

@@ -1,8 +1,11 @@
 package com.worksphere.company.controller;
 
+import com.worksphere.common.dto.ApiResponse;
 import com.worksphere.company.dto.CompanyDto;
 import com.worksphere.company.dto.CompanyRequest;
 import com.worksphere.company.service.CompanyService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -25,35 +28,59 @@ public class CompanyController {
 
     private final CompanyService companyService;
 
+    @Operation(summary = "Create a new company")
     @PostMapping
-    public ResponseEntity<CompanyDto> createCompany(@Valid @RequestBody CompanyRequest request) {
+    public ResponseEntity<ApiResponse<CompanyDto>> createCompany(@Valid @RequestBody CompanyRequest request) {
         CompanyDto createdCompany = companyService.createCompany(request);
-        return new ResponseEntity<>(createdCompany, HttpStatus.CREATED);
+        return new ResponseEntity<>(ApiResponse.<CompanyDto>builder()
+                .success(true)
+                .message("Company created successfully")
+                .data(createdCompany)
+                .build(), HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Get company by ID")
     @GetMapping("/{id}")
-    public ResponseEntity<CompanyDto> getCompanyById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<CompanyDto>> getCompanyById(@PathVariable Long id) {
         CompanyDto company = companyService.getCompanyById(id);
-        return ResponseEntity.ok(company);
+        return ResponseEntity.ok(ApiResponse.<CompanyDto>builder()
+                .success(true)
+                .message("Company fetched successfully")
+                .data(company)
+                .build());
     }
 
+    @Operation(summary = "Get all companies")
     @GetMapping
-    public ResponseEntity<List<CompanyDto>> getAllCompanies() {
+    public ResponseEntity<ApiResponse<List<CompanyDto>>> getAllCompanies() {
         List<CompanyDto> companies = companyService.getAllCompanies();
-        return ResponseEntity.ok(companies);
+        return ResponseEntity.ok(ApiResponse.<List<CompanyDto>>builder()
+                .success(true)
+                .message("Companies fetched successfully")
+                .data(companies)
+                .build());
     }
 
+    @Operation(summary = "Update company by ID")
     @PutMapping("/{id}")
-    public ResponseEntity<CompanyDto> updateCompany(
+    public ResponseEntity<ApiResponse<CompanyDto>> updateCompany(
             @PathVariable Long id,
             @Valid @RequestBody CompanyRequest request) {
         CompanyDto updatedCompany = companyService.updateCompany(id, request);
-        return ResponseEntity.ok(updatedCompany);
+        return ResponseEntity.ok(ApiResponse.<CompanyDto>builder()
+                .success(true)
+                .message("Company updated successfully")
+                .data(updatedCompany)
+                .build());
     }
 
+    @Operation(summary = "Delete company by ID")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCompany(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Void>> deleteCompany(@PathVariable Long id) {
         companyService.deleteCompany(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(ApiResponse.<Void>builder()
+                .success(true)
+                .message("Company deleted successfully")
+                .build());
     }
 }
